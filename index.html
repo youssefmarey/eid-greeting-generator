@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أنشئ برقية تهنئة بعيد الأضحى المبارك | بطاقات مخصصة فاخرة</title>
+    <!-- Google Fonts for premium Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;800&family=El+Messiri:wght@400;500;600;700&family=Reem+Kufi:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for modern visual icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-background"></div>
+    <div class="app-container">
+        
+        <!-- App Header -->
+        <header class="app-header animate-fade-in">
+            <div class="logo-area">
+                <!-- Premium Gold Gradient SVG Crescent Moon -->
+                <svg class="header-crescent" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="70" height="70">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFE57F" />
+                            <stop offset="50%" stop-color="#D4AF37" />
+                            <stop offset="100%" stop-color="#996515" />
+                        </linearGradient>
+                        <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <path d="M 50 15 A 35 35 0 1 0 85 50 A 28 28 0 1 1 50 15 Z" fill="url(#goldGrad)" filter="url(#goldGlow)" />
+                    <path d="M 72 25 L 73.5 27 L 76 27 L 74 28.5 L 75 31 L 72 29.5 L 69 31 L 70 28.5 L 68 27 L 70.5 27 Z" fill="#FFF" opacity="0.9" />
+                    <path d="M 58 18 L 59 19.5 L 61 19.5 L 59.5 20.5 L 60 22 L 58 21 L 56 22 L 56.5 20.5 L 55 19.5 L 57 19.5 Z" fill="#FFE57F" opacity="0.8" />
+                    <path d="M 78 44 L 78.5 45 L 80 45 L 78.8 45.7 L 79.2 47 L 78 46.2 L 76.8 47 L 77.2 45.7 L 76 45 L 77.5 45 Z" fill="#FFE57F" opacity="0.75" />
+                </svg>
+                <div class="header-text">
+                    <h1>أنشئ برقية تهنئة بعيد الأضحى</h1>
+                    <p>صمم بطاقة تهنئة فاخرة بلمستك الخاصة وبصورة شخصية في ثوانٍ معدودة</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace-grid">
+            
+            <!-- Left Side: Interactive High-Res Preview & Export Actions -->
+            <section class="preview-section animate-slide-right">
+                <div class="glass-card preview-card">
+                    <div class="card-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> معاينة مباشرة للبرقية</div>
+                    
+                    <div class="canvas-wrapper" id="canvasContainer">
+                        <!-- High Resolution Canvas, styled down with CSS -->
+                        <canvas id="greetingCanvas" width="1080" height="1350"></canvas>
+                        
+                        <!-- Real-time Loading Splash -->
+                        <div class="canvas-loader" id="canvasLoader">
+                            <div class="spinner">
+                                <i class="fa-solid fa-rotate"></i>
+                            </div>
+                            <p>جاري توليد البرقية الفاخرة...</p>
+                        </div>
+                        
+                        <!-- Touch/Drag Indicator Overlay for Image adjustment -->
+                        <div class="drag-hint-overlay" id="dragHint">
+                            <span class="hint-pill"><i class="fa-solid fa-arrows-up-down-left-right"></i> اسحب الصورة داخل الإطار لتعديل موضعها</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Downloads & Shares Group -->
+                    <div class="action-buttons-group">
+                        <button id="btnDownloadPNG" class="primary-btn btn-glow">
+                            <i class="fa-solid fa-file-image"></i> تحميل بصيغة PNG
+                        </button>
+                        <button id="btnDownloadJPG" class="secondary-btn">
+                            <i class="fa-solid fa-image"></i> تحميل بصيغة JPG
+                        </button>
+                        <button id="btnShare" class="share-btn" title="مشاركة التهنئة">
+                            <i class="fa-solid fa-share-nodes"></i> مشاركة البرقية
+                        </button>
+                        <button id="btnReset" class="reset-btn" title="إعادة ضبط">
+                            <i class="fa-solid fa-arrow-rotate-left"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Canvas Helper Text -->
+                    <p class="canvas-tip">
+                        <i class="fa-solid fa-circle-info"></i>
+                        يمكنك ضبط الصورة بسحبها مباشرةً داخل الإطار في المعاينة، أو استخدام أشرطة التحكم الجانبية.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Right Side: Creation Form & Customization Options -->
+            <section class="controls-section animate-slide-left">
+                
+                <!-- Step 1: Input Data -->
+                <div class="glass-card controls-card">
+                    <h2 class="section-title"><i class="fa-solid fa-pen-nib"></i> 1. البيانات والعبارة</h2>
+                    
+                    <div class="form-group">
+                        <label for="inputName">الاسم <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="inputName" maxlength="35" placeholder="اكتب الاسم" required>
+                        </div>
+                        <span class="input-limit" id="nameLimit">0 / 35</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inputMessage">عبارة إضافية (اختياري)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-comment-dots input-icon"></i>
+                            <textarea id="inputMessage" rows="2" maxlength="80" placeholder="مثال: تقبل الله منا ومنكم صالح الأعمال">تقبل الله منا ومنكم صالح الأعمال</textarea>
+                        </div>
+                        <div class="textarea-footer">
+                            <button type="button" id="btnClearMessage" class="clear-text-btn">تفريغ النص</button>
+                            <span class="input-limit" id="messageLimit">31 / 80</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Photo Uploader & Slider Controls -->
+                <div class="glass-card controls-card">
+                    <h2 class="section-title"><i class="fa-solid fa-camera"></i> 2. ارفع الصورة</h2>
+                    
+                    <!-- Toggle optional personal photo -->
+                    <div class="toggle-wrapper">
+                        <span>تضمين صورة شخصية في البرقية</span>
+                        <label class="switch-container">
+                            <input type="checkbox" id="togglePhoto" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="drag-drop-zone" id="dropZone">
+                        <input type="file" id="fileUpload" accept="image/*" class="file-input">
+                        <div class="upload-prompt" id="uploadPrompt">
+                            <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                            <h3>اسحب صورتك هنا أو انقر للاختيار</h3>
+                            <p>صيغ مدعومة: JPG, PNG, WEBP (اختياري)</p>
+                        </div>
+                        <div class="upload-preview-state hidden" id="uploadPreviewState">
+                            <div class="uploaded-thumbnail-wrapper">
+                                <img id="imgThumbnail" src="" alt="المعاينة المصغرة">
+                                <button type="button" id="btnRemoveImage" class="remove-img-btn" title="حذف الصورة">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <div class="uploaded-details">
+                                <span class="file-name" id="uploadedFileName">image.jpg</span>
+                                <span class="file-status"><i class="fa-solid fa-circle-check"></i> تم الرفع بنجاح</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Manipulation Sliders (Enabled only when photo exists) -->
+                    <div class="image-adjustments-panel disabled" id="adjustPanel">
+                        <div class="panel-header">
+                            <span><i class="fa-solid fa-sliders"></i> ضبط موضع وأبعاد الصورة</span>
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-magnifying-glass-plus"></i> تكبير وتصغير الصورة</span>
+                                <span class="slider-val" id="valScale">100%</span>
+                            </div>
+                            <input type="range" id="sliderScale" min="0.1" max="3" step="0.05" value="1">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-rotate-right"></i> تدوير الصورة</span>
+                                <span class="slider-val" id="valRotate">0°</span>
+                            </div>
+                            <input type="range" id="sliderRotate" min="-180" max="180" step="1" value="0">
+                        </div>
+                        <div class="control-shortcut-tips">
+                            <span><i class="fa-solid fa-lightbulb"></i> يمكنك أيضاً تحريك الصورة مباشرة بالسحب فوق البطاقة!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Template Selector -->
+                <div class="glass-card controls-card">
+                    <h2 class="section-title"><i class="fa-solid fa-palette"></i> 3. اختيار قالب التهنئة</h2>
+                    
+                    <div class="templates-grid" id="templatesGrid">
+                        <!-- Template cards will be dynamically populated in app.js for flexibility,
+                             but let's hardcode the structure for solid initial rendering and instant load -->
+                        <div class="template-card active" data-template-id="luxury-gold">
+                            <div class="template-thumbnail luxury-gold-thumb">
+                                <div class="thumb-ornament"><i class="fa-solid fa-bahai"></i></div>
+                            </div>
+                            <div class="template-info">
+                                <h4>قالب فاخر ذهبي</h4>
+                                <span class="tag gold-tag">ملكي</span>
+                            </div>
+                        </div>
+                        <div class="template-card" data-template-id="islamic-green">
+                            <div class="template-thumbnail islamic-green-thumb">
+                                <div class="thumb-ornament"><i class="fa-solid fa-mosque"></i></div>
+                            </div>
+                            <div class="template-info">
+                                <h4>قالب إسلامي تقليدي</h4>
+                                <span class="tag green-tag">روحاني</span>
+                            </div>
+                        </div>
+                        <div class="template-card" data-template-id="modern-minimal">
+                            <div class="template-thumbnail modern-minimal-thumb">
+                                <div class="thumb-ornament"><i class="fa-solid fa-shapes"></i></div>
+                            </div>
+                            <div class="template-info">
+                                <h4>قالب حديث Minimal</h4>
+                                <span class="tag minimal-tag">عصري</span>
+                            </div>
+                        </div>
+                        <div class="template-card" data-template-id="warm-family">
+                            <div class="template-thumbnail warm-family-thumb">
+                                <div class="thumb-ornament"><i class="fa-solid fa-heart"></i></div>
+                            </div>
+                            <div class="template-info">
+                                <h4>قالب عائلي دافئ</h4>
+                                <span class="tag family-tag">دافئ</span>
+                            </div>
+                        </div>
+                        <div class="template-card" data-template-id="royal-sadu">
+                            <div class="template-thumbnail royal-sadu-thumb">
+                                <div class="thumb-ornament"><i class="fa-solid fa-compass"></i></div>
+                            </div>
+                            <div class="template-info">
+                                <h4>قالب عربي كلاسيكي</h4>
+                                <span class="tag sadu-tag">تراثي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Styling Options & Fonts -->
+                <div class="glass-card controls-card">
+                    <h2 class="section-title"><i class="fa-solid fa-font"></i> 4. تخصيص المظهر والخطوط</h2>
+                    
+                    <div class="style-flex-row">
+                        <!-- Font Family -->
+                        <div class="form-group flex-1">
+                            <label for="selectFont">الخط العربي</label>
+                            <div class="select-wrapper">
+                                <select id="selectFont">
+                                    <option value="Cairo" selected>خط القاهرة (عصري ومقروء)</option>
+                                    <option value="Amiri">خط أميري (أصيل كلاسيكي)</option>
+                                    <option value="Tajawal">خط تجوال (ناعم وواضح)</option>
+                                    <option value="Reem Kufi">خط ريم كوفي (زخرفي كوفي)</option>
+                                    <option value="El Messiri">خط المسيري (انسيابي مموج)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down select-chevron"></i>
+                            </div>
+                        </div>
+
+                        <!-- Main Color Palette -->
+                        <div class="form-group flex-compact">
+                            <label>لون خط الاسم</label>
+                            <div class="color-picker-container">
+                                <div class="color-presets" id="colorPresets">
+                                    <!-- Preset circles -->
+                                    <button type="button" class="preset-btn active" data-color="#FFD700" style="background: linear-gradient(135deg, #FFE066, #C59B27);" title="ذهبي ملكي"></button>
+                                    <button type="button" class="preset-btn" data-color="#FFFFFF" style="background-color: #FFFFFF;" title="أبيض ناصع"></button>
+                                    <button type="button" class="preset-btn" data-color="#0F4C3A" style="background-color: #0F4C3A;" title="أخضر إسلامي"></button>
+                                    <button type="button" class="preset-btn" data-color="#8C4A32" style="background-color: #8C4A32;" title="أحمر طيني"></button>
+                                    <button type="button" class="preset-btn" data-color="#1E293B" style="background-color: #1E293B;" title="رمادي داكن"></button>
+                                </div>
+                                <div class="custom-color-wrapper">
+                                    <input type="color" id="pickerCustomColor" value="#FFD700" title="لون مخصص">
+                                    <i class="fa-solid fa-eye-dropper custom-picker-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Generation Button (For confirmation + visual weight) -->
+                <button type="button" id="btnGenerateCard" class="primary-btn submit-btn animate-pulse">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> إنشاء البرقية
+                </button>
+            </section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>تم التطوير بحب للتهنئة بعيد الأضحى المبارك &copy; 2026. جميع الحقوق محفوظة.</p>
+            <p class="disclaimer">تتم معالجة جميع الصور محلياً وآمناً بنسبة 100% داخل المتصفح الخاص بك دون رفعها لأي خوادم خارجية.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>
